@@ -1,0 +1,422 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+
+    float R, H;
+    float pi = 3.14159265;
+
+    cout << "Ingrese el radio (R): ";
+    cin >> R;
+
+    cout << "Ingrese la altura (H): ";
+    cin >> H;
+
+    float area_lateral = 2 * pi * R * H;
+    float area_total = 2 * pi * R * (R + H);
+    float volumen = pi * pow(R, 2) * H;
+
+    cout << "Area Lateral: " << area_lateral << endl;
+    cout << "Area Total: " << area_total << endl;
+    cout << "Volumen: " << volumen << endl;
+
+    return 0;
+}
+EJ 3
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    float parcial1, parcial2, final_exam, proyecto;
+
+    cout << "Ingrese nota Examen Parcial 1 (max 25): ";
+    cin >> parcial1;
+
+    cout << "Ingrese nota Examen Parcial 2 (max 25): ";
+    cin >> parcial2;
+
+    cout << "Ingrese nota Examen Final (max 30): ";
+    cin >> final_exam;
+
+    cout << "Ingrese nota Proyecto Integrador (max 20): ";
+    cin >> proyecto;
+
+    float nota_final = parcial1 + parcial2 + final_exam + proyecto;
+
+    cout << "Nota Final: " << nota_final << " puntos." << endl;
+
+    if (nota_final >= 51) {
+        cout << "Estado: APROBADO" << endl;
+    } else {
+        cout << "Estado: REPROBADO" << endl;
+    }
+
+    return 0;
+}
+EJ 4
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    float salario, meses;
+
+    cout << "Ingrese el salario mensual (Bs): ";
+    cin >> salario;
+
+    cout << "Ingrese los meses trabajados en el ano: ";
+    cin >> meses;
+
+    float aguinaldo;
+
+    if (meses >= 12) {
+        aguinaldo = salario;
+    } else {
+        aguinaldo = (salario * meses) / 12.0;
+    }
+
+    cout << "El aguinaldo correspondiente es: Bs " << aguinaldo << endl;
+
+    return 0;
+}
+EJ 5
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+
+    float C, T, N;
+
+    cout << "Ingrese el capital prestado (C): ";
+    cin >> C;
+
+    cout << "Ingrese la tasa de interes mensual en decimal: ";
+    cin >> T;
+
+    cout << "Ingrese el numero de cuotas (N): ";
+    cin >> N;
+
+    float cuota = C * (T * pow(1 + T, N)) / (pow(1 + T, N) - 1);
+    float monto_total = cuota * N;
+    float interes_total = monto_total - C;
+
+    cout << "Cuota mensual: Bs " << cuota << endl;
+    cout << "Monto total a pagar: Bs " << monto_total << endl;
+    cout << "Interes total: Bs " << interes_total << endl;
+
+    return 0;
+}
+EJ 6
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    float C;
+
+    cout << "Ingrese la temperatura en grados Celsius: ";
+    cin >> C;
+
+    float F = (C * 9.0 / 5.0) + 32;
+    float K = C + 273.15;
+    float Ra = (C + 273.15) * 9.0 / 5.0;
+
+    cout << "Fahrenheit (F): " << F << endl;
+    cout << "Kelvin (K): " << K << endl;
+    cout << "Rankine (Ra): " << Ra << endl;
+
+    return 0;
+}
+EJ 7
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+
+    float C, T, N;
+
+    cout << "Ingrese el capital inicial (C): ";
+    cin >> C;
+
+    cout << "Ingrese la tasa de interes anual en % (T): ";
+    cin >> T;
+
+    cout << "Ingrese el plazo en anos (N): ";
+    cin >> N;
+
+    float M = C * pow(1 + (T / 12.0 / 100.0), N * 12);
+    float G = M - C;
+
+    cout << "Monto acumulado (M): Bs " << M << endl;
+    cout << "Ganancia neta (G): Bs " << G << endl;
+
+    return 0;
+}
+EJ 8 
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    float A, B, C, D, E, F;
+
+    cout << "Ingrese A, B, C: ";
+    cin >> A >> B >> C;
+
+    cout << "Ingrese D, E, F: ";
+    cin >> D >> E >> F;
+
+    float det = (A * E) - (B * D);
+    float detX = (C * E) - (B * F);
+    float detY = (A * F) - (C * D);
+
+    if (det != 0) {
+
+        float x = detX / det;
+        float y = detY / det;
+
+        cout << "Solucion unica:" << endl;
+        cout << "X = " << x << endl;
+        cout << "Y = " << y << endl;
+
+    } else {
+
+        if (detX == 0 && detY == 0) {
+            cout << "El sistema tiene infinitas soluciones." << endl;
+        } else {
+            cout << "El sistema no tiene solucion." << endl;
+        }
+
+    }
+
+    return 0;
+}
+EJ 9
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int minutos_totales;
+
+    cout << "Ingrese la cantidad de minutos: ";
+    cin >> minutos_totales;
+
+    int dias = minutos_totales / (24 * 60);
+    int resto_minutos = minutos_totales % (24 * 60);
+    int horas = resto_minutos / 60;
+    int minutos = resto_minutos % 60;
+
+    cout << dias << " dias, ";
+    cout << horas << " horas, ";
+    cout << minutos << " minutos" << endl;
+
+    return 0;
+}
+EJ 10
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int d1, m1, d2, m2;
+
+    cout << "Ingrese fecha inicial (Dia Mes): ";
+    cin >> d1 >> m1;
+
+    cout << "Ingrese fecha final (Dia Mes): ";
+    cin >> d2 >> m2;
+
+    int total_dias1 = (m1 - 1) * 30 + d1;
+    int total_dias2 = (m2 - 1) * 30 + d2;
+
+    int diff_dias_totales = total_dias2 - total_dias1;
+
+    int meses = diff_dias_totales / 30;
+    int dias = diff_dias_totales % 30;
+
+    cout << "Diferencia: " << meses << " meses ";
+    cout << dias << " dias" << endl;
+
+    return 0;
+}
+EJ 11
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    float kWh;
+
+    cout << "Ingrese el consumo en kWh: ";
+    cin >> kWh;
+
+    if (kWh == 0) {
+
+        cout << "SIN CONSUMO REGISTRADO" << endl;
+
+    } else {
+
+        float precio_kwh = 0.0;
+
+        if (kWh <= 100) {
+            precio_kwh = 0.30;
+            cout << "Categoria: Basica" << endl;
+        } else if (kWh <= 300) {
+            precio_kwh = 0.50;
+            cout << "Categoria: Media" << endl;
+        } else if (kWh <= 600) {
+            precio_kwh = 0.75;
+            cout << "Categoria: Alta" << endl;
+        } else {
+            precio_kwh = 1.10;
+            cout << "Categoria: Industrial" << endl;
+        }
+
+        float total = (kWh * precio_kwh) + 8.00;
+
+        cout << "Monto total a pagar: Bs " << total << endl;
+
+    }
+
+    return 0;
+}
+EJ 12
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int dia, mes, ano;
+
+    cout << "Ingrese dia, mes y ano (DD MM AAAA): ";
+    cin >> dia >> mes >> ano;
+
+    int fecha = mes * 100 + dia;
+
+    if (fecha >= 321 && fecha < 621) {
+        cout << "Estacion: Otono" << endl;
+    } else if (fecha >= 621 && fecha < 921) {
+        cout << "Estacion: Invierno" << endl;
+    } else if (fecha >= 921 && fecha < 1221) {
+        cout << "Estacion: Primavera" << endl;
+    } else {
+        cout << "Estacion: Verano" << endl;
+    }
+
+    return 0;
+}
+EJ 13
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+
+    float a, b, c;
+
+    cout << "Ingrese coeficiente a: ";
+    cin >> a;
+
+    cout << "Ingrese coeficiente b: ";
+    cin >> b;
+
+    cout << "Ingrese coeficiente c: ";
+    cin >> c;
+
+    if (a == 0 && b == 0) {
+
+        cout << "Ecuacion degenerada." << endl;
+
+    } else if (a == 0 && b != 0) {
+
+        float x = -c / b;
+
+        cout << "Ecuacion lineal. Una solucion: x = " << x << endl;
+
+    } else {
+
+        float disc = (b * b) - (4 * a * c);
+
+        if (disc > 0) {
+
+            float x1 = (-b + sqrt(disc)) / (2 * a);
+            float x2 = (-b - sqrt(disc)) / (2 * a);
+
+            cout << "Dos raices reales distintas:" << endl;
+            cout << "x1 = " << x1 << endl;
+            cout << "x2 = " << x2 << endl;
+
+        } else if (disc == 0) {
+
+            float x = -b / (2 * a);
+
+            cout << "Raiz real doble: x = " << x << endl;
+
+        } else {
+
+            float real = -b / (2 * a);
+            float imag = sqrt(-disc) / (2 * a);
+
+            cout << "Raices complejas conjugadas:" << endl;
+            cout << "x1 = " << real << " + " << imag << "i" << endl;
+            cout << "x2 = " << real << " - " << imag << "i" << endl;
+
+        }
+
+    }
+
+    return 0;
+}
+EJ 14
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int cant_pollo, cant_carne, cant_queso, cant_refresco, cant_agua;
+
+    cout << "Cantidad Saltena de pollo: ";
+    cin >> cant_pollo;
+
+    cout << "Cantidad Saltena de carne: ";
+    cin >> cant_carne;
+
+    cout << "Cantidad Empanada de queso: ";
+    cin >> cant_queso;
+
+    cout << "Cantidad Refresco (500ml): ";
+    cin >> cant_refresco;
+
+    cout << "Cantidad Agua mineral: ";
+    cin >> cant_agua;
+
+    float sub_pollo = cant_pollo * 3.50;
+    float sub_carne = cant_carne * 4.00;
+    float sub_queso = cant_queso * 3.00;
+    float sub_refresco = cant_refresco * 5.00;
+    float sub_agua = cant_agua * 3.00;
+
+    int cant_total = cant_pollo + cant_carne + cant_queso + cant_refresco + cant_agua;
+
+    float total_pagar = sub_pollo + sub_carne + sub_queso + sub_refresco + sub_agua;
+
+    cout << endl;
+    cout << "---------------- DETALLE DE COMPRA ----------------" << endl;
+
+    cout << "Saltena de pollo | Subtotal: Bs " << sub_pollo << endl;
+    cout << "Saltena de carne | Subtotal: Bs " << sub_carne << endl;
+    cout << "Empanada de queso | Subtotal: Bs " << sub_queso << endl;
+    cout << "Refresco (500ml) | Subtotal: Bs " << sub_refresco << endl;
+    cout << "Agua mineral | Subtotal: Bs " << sub_agua << endl;
+
+    cout << "---------------------------------------------------" << endl;
+    cout << "CANTIDAD TOTAL PRODUCTOS: " << cant_total << endl;
+    cout << "TOTAL GENERAL A PAGAR: Bs " << total_pagar << endl;
+
+    return 0;
+}

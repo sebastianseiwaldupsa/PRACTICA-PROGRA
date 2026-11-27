@@ -1,0 +1,485 @@
+
+// PRACTICA FINAL 2-2026
+// GRUPO 3: ANALIZADOR DE CARACTERES
+
+
+
+#include <iostream>
+#include <string>
+#include <cctype>
+#include <limits>
+
+using namespace std;
+
+// MAXIMO DE CARACTERES QUE SE PUEDEN REGISTRAR
+const int MAX = 500;
+
+// PROTOTIPOS DE FUNCIONES
+void leerSecuencia(char secuencia[], int &n);
+void mostrarSecuencia(const char secuencia[], int n);
+char normalizar(char caracter);
+bool esLetra(char caracter);
+int buscarCaracter(const char secuencia[], int n, char buscado);
+int contarFrecuencia(const char secuencia[], int n, char buscado);
+void calcularFrecuencias(const char secuencia[], int n,
+                         char unicos[], int frecuencias[],
+                         int &cantidadUnicos);
+void mostrarFrecuencias(const char unicos[],
+                        const int frecuencias[],
+                        int cantidadUnicos);
+int encontrarMaximo(const int frecuencias[], int cantidadUnicos);
+void mostrarCaracteresFrecuentes(const char unicos[],
+                                 const int frecuencias[],
+                                 int cantidadUnicos);
+void mostrarLetras(const char secuencia[], int n);
+void reporteGeneral(const char secuencia[], int n);
+int leerEntero();
+
+
+// FUNCION PRINCIPAL
+
+int main() {
+
+    char secuencia[MAX];
+    int n = 0;
+    int opcion;
+    char buscado;
+
+    char unicos[MAX];
+    int frecuencias[MAX];
+    int cantidadUnicos = 0;
+
+    do {
+        
+        cout << "       ANALIZADOR DE CARACTERES\n";
+        cout << "1. Registrar secuencia de caracteres\n";
+        cout << "2. Buscar un caracter\n";
+        cout << "3. Mostrar frecuencia de caracteres\n";
+        cout << "4. Mostrar solamente las letras\n";
+        cout << "5. Mostrar caracteres mas frecuentes\n";
+        cout << "6. Mostrar reporte general\n";
+        cout << "0. Salir\n";
+        cout << "Seleccione una opcion: ";
+
+        opcion = leerEntero();
+
+        switch (opcion) {
+
+            case 1:
+                leerSecuencia(secuencia, n);
+                break;
+
+            case 2:
+                if (n == 0) {
+                    cout << "\nPrimero debe registrar una secuencia.\n";
+                } else {
+                    cout << "\nIngrese el caracter que desea buscar: ";
+                    cin >> buscado;
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                    int cantidad = contarFrecuencia(
+                        secuencia, n, buscado
+                    );
+
+                    int posicion = buscarCaracter(
+                        secuencia, n, buscado
+                    );
+
+                    if (posicion != -1) {
+                        cout << "\nEl caracter fue encontrado.\n";
+                        cout << "Primera posicion: " << posicion << endl;
+                        cout << "Cantidad de repeticiones: "
+                             << cantidad << endl;
+                    } else {
+                        cout << "\nEl caracter no fue encontrado.\n";
+                    }
+                }
+                break;
+
+            case 3:
+                if (n == 0) {
+                    cout << "\nPrimero debe registrar una secuencia.\n";
+                } else {
+                    calcularFrecuencias(
+                        secuencia, n, unicos,
+                        frecuencias, cantidadUnicos
+                    );
+
+                    mostrarFrecuencias(
+                        unicos, frecuencias, cantidadUnicos
+                    );
+                }
+                break;
+
+            case 4:
+                if (n == 0) {
+                    cout << "\nPrimero debe registrar una secuencia.\n";
+                } else {
+                    mostrarLetras(secuencia, n);
+                }
+                break;
+
+            case 5:
+                if (n == 0) {
+                    cout << "\nPrimero debe registrar una secuencia.\n";
+                } else {
+                    calcularFrecuencias(
+                        secuencia, n, unicos,
+                        frecuencias, cantidadUnicos
+                    );
+
+                    mostrarCaracteresFrecuentes(
+                        unicos, frecuencias, cantidadUnicos
+                    );
+                }
+                break;
+
+            case 6:
+                if (n == 0) {
+                    cout << "\nPrimero debe registrar una secuencia.\n";
+                } else {
+                    reporteGeneral(secuencia, n);
+                }
+                break;
+
+            case 0:
+                cout << "\nPrograma finalizado correctamente.\n";
+                break;
+
+            default:
+                cout << "\nOpcion incorrecta. Intente nuevamente.\n";
+        }
+
+    } while (opcion != 0);
+
+    return 0;
+}
+
+// =====================================================
+// FUNCION PARA LEER UN NUMERO ENTERO
+// =====================================================
+
+int leerEntero() {
+
+    int numero;
+
+    while (!(cin >> numero)) {
+        cout << "Entrada invalida. Ingrese un numero: ";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    return numero;
+}
+
+// =====================================================
+// FUNCION 1: REGISTRAR SECUENCIA
+// =====================================================
+
+void leerSecuencia(char secuencia[], int &n) {
+
+    string texto;
+
+    do {
+        cout << "\nIngrese una secuencia de caracteres: ";
+        getline(cin, texto);
+
+        if (texto.empty()) {
+            cout << "La secuencia no puede estar vacia.\n";
+        } else if (texto.length() >= MAX) {
+            cout << "La secuencia supera el limite de "
+                 << MAX - 1 << " caracteres.\n";
+        }
+
+    } while (texto.empty() || texto.length() >= MAX);
+
+    n = texto.length();
+
+    for (int i = 0; i < n; i++) {
+        secuencia[i] = texto[i];
+    }
+
+    cout << "\nSecuencia registrada correctamente.\n";
+    cout << "Cantidad de caracteres: " << n << endl;
+}
+
+// =====================================================
+// FUNCION 2: MOSTRAR SECUENCIA
+// =====================================================
+
+void mostrarSecuencia(const char secuencia[], int n) {
+
+    cout << "\nSecuencia registrada: ";
+
+    for (int i = 0; i < n; i++) {
+        cout << secuencia[i];
+    }
+
+    cout << endl;
+}
+
+// =====================================================
+// FUNCION 3: NORMALIZAR CARACTER
+// Convierte letras a minusculas para comparar.
+// =====================================================
+
+char normalizar(char caracter) {
+
+    return (char)tolower((unsigned char)caracter);
+}
+
+// =====================================================
+// FUNCION 4: IDENTIFICAR SI ES LETRA
+// =====================================================
+
+bool esLetra(char caracter) {
+
+    return isalpha((unsigned char)caracter);
+}
+
+// =====================================================
+// FUNCION 5: BUSCAR UN CARACTER
+// Devuelve la primera posicion o -1.
+// =====================================================
+
+int buscarCaracter(const char secuencia[], int n, char buscado) {
+
+    for (int i = 0; i < n; i++) {
+
+        if (normalizar(secuencia[i]) == normalizar(buscado)) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+// =====================================================
+// FUNCION 6: CONTAR REPETICIONES
+// =====================================================
+
+int contarFrecuencia(const char secuencia[],
+                     int n, char buscado) {
+
+    int contador = 0;
+
+    for (int i = 0; i < n; i++) {
+
+        if (normalizar(secuencia[i]) == normalizar(buscado)) {
+            contador++;
+        }
+    }
+
+    return contador;
+}
+
+// =====================================================
+// FUNCION 7: CALCULAR FRECUENCIAS
+// Guarda cada caracter diferente y sus repeticiones.
+// =====================================================
+
+void calcularFrecuencias(const char secuencia[],
+                         int n,
+                         char unicos[],
+                         int frecuencias[],
+                         int &cantidadUnicos) {
+
+    cantidadUnicos = 0;
+
+    for (int i = 0; i < n; i++) {
+
+        char actual = normalizar(secuencia[i]);
+        int posicion = -1;
+
+        for (int j = 0; j < cantidadUnicos; j++) {
+
+            if (unicos[j] == actual) {
+                posicion = j;
+                break;
+            }
+        }
+
+        if (posicion == -1) {
+
+            unicos[cantidadUnicos] = actual;
+            frecuencias[cantidadUnicos] = 1;
+            cantidadUnicos++;
+
+        } else {
+
+            frecuencias[posicion]++;
+        }
+    }
+}
+
+// =====================================================
+// FUNCION 8: MOSTRAR FRECUENCIAS
+// =====================================================
+
+void mostrarFrecuencias(const char unicos[],
+                        const int frecuencias[],
+                        int cantidadUnicos) {
+
+    cout << "\n=====================================\n";
+    cout << "       FRECUENCIA DE CARACTERES\n";
+    cout << "=====================================\n";
+
+    for (int i = 0; i < cantidadUnicos; i++) {
+
+        cout << "Caracter: ";
+
+        if (unicos[i] == ' ') {
+            cout << "[ESPACIO]";
+        } else {
+            cout << unicos[i];
+        }
+
+        cout << " | Repeticiones: "
+             << frecuencias[i] << endl;
+    }
+}
+
+// =====================================================
+// FUNCION 9: ENCONTRAR FRECUENCIA MAXIMA
+// =====================================================
+
+int encontrarMaximo(const int frecuencias[],
+                    int cantidadUnicos) {
+
+    int mayor = frecuencias[0];
+
+    for (int i = 1; i < cantidadUnicos; i++) {
+
+        if (frecuencias[i] > mayor) {
+            mayor = frecuencias[i];
+        }
+    }
+
+    return mayor;
+}
+
+// =====================================================
+// FUNCION 10: MOSTRAR CARACTERES MAS FRECUENTES
+// =====================================================
+
+void mostrarCaracteresFrecuentes(const char unicos[],
+                                 const int frecuencias[],
+                                 int cantidadUnicos) {
+
+    int mayor = encontrarMaximo(
+        frecuencias, cantidadUnicos
+    );
+
+    cout << "\n=====================================\n";
+    cout << "       CARACTERES MAS FRECUENTES\n";
+    cout << "=====================================\n";
+
+    cout << "Cantidad maxima de repeticiones: "
+         << mayor << endl;
+
+    cout << "Caracteres encontrados:\n";
+
+    for (int i = 0; i < cantidadUnicos; i++) {
+
+        if (frecuencias[i] == mayor) {
+
+            if (unicos[i] == ' ') {
+                cout << "[ESPACIO]";
+            } else {
+                cout << unicos[i];
+            }
+
+            cout << " aparece " << frecuencias[i]
+                 << " veces.\n";
+        }
+    }
+}
+
+// =====================================================
+// FUNCION 11: MOSTRAR SOLAMENTE LAS LETRAS
+// =====================================================
+
+void mostrarLetras(const char secuencia[], int n) {
+
+    int contador = 0;
+
+    cout << "\n=====================================\n";
+    cout << "          LETRAS ENCONTRADAS\n";
+    cout << "=====================================\n";
+
+    for (int i = 0; i < n; i++) {
+
+        if (esLetra(secuencia[i])) {
+            cout << secuencia[i] << " ";
+            contador++;
+        }
+    }
+
+    if (contador == 0) {
+        cout << "No se encontraron letras.";
+    }
+
+    cout << "\nTotal de letras: " << contador << endl;
+}
+
+// =====================================================
+// FUNCION 12: REPORTE GENERAL
+// =====================================================
+
+void reporteGeneral(const char secuencia[], int n) {
+
+    char unicos[MAX];
+    int frecuencias[MAX];
+    int cantidadUnicos = 0;
+
+    int letras = 0;
+    int numeros = 0;
+    int espacios = 0;
+    int otros = 0;
+
+    calcularFrecuencias(
+        secuencia, n, unicos,
+        frecuencias, cantidadUnicos
+    );
+
+    for (int i = 0; i < n; i++) {
+
+        if (esLetra(secuencia[i])) {
+            letras++;
+        } else if (isdigit((unsigned char)secuencia[i])) {
+            numeros++;
+        } else if (secuencia[i] == ' ') {
+            espacios++;
+        } else {
+            otros++;
+        }
+    }
+
+    cout << "\n=====================================\n";
+    cout << "          REPORTE GENERAL\n";
+    cout << "=====================================\n";
+
+    mostrarSecuencia(secuencia, n);
+
+    cout << "\nTotal de caracteres: " << n << endl;
+    cout << "Cantidad de letras: " << letras << endl;
+    cout << "Cantidad de numeros: " << numeros << endl;
+    cout << "Cantidad de espacios: " << espacios << endl;
+    cout << "Otros caracteres: " << otros << endl;
+    cout << "Caracteres diferentes: "
+         << cantidadUnicos << endl;
+
+    mostrarFrecuencias(
+        unicos, frecuencias, cantidadUnicos
+    );
+
+    mostrarCaracteresFrecuentes(
+        unicos, frecuencias, cantidadUnicos
+    );
+
+    cout << "\n=====================================\n";
+    cout << "          FIN DEL REPORTE\n";
+    cout << "=====================================\n";
+}

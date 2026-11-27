@@ -2,9 +2,9 @@
 #include <string>
 using namespace std;
 
-// PRACTICA 08 - VECTORES Y FUNCIONES
-// Los 17 ejercicios estan integrados en un solo archivo.
-// Cada ejercicio se ejecuta desde el menu principal.
+// PRACTICA 8 DE VECTORES Y FUNCIONES
+// Los 17 ejercicios estan integrados en un solo archivo;
+// Cada ejercicio se ejecuta desde el menu principal;
 
 void leerEnteros(int v[], int n);
 void leerReales(double v[], int n);
@@ -34,7 +34,7 @@ int main() {
 
     do {
         cout << endl;
-        cout << "===== PRACTICA 08: VECTORES Y FUNCIONES =====" << endl;
+        cout << " PRACTICA 8: VECTORES Y FUNCIONES " << endl;
         cout << "1. Valor maximo" << endl;
         cout << "2. Valor minimo" << endl;
         cout << "3. Promedio del vector" << endl;
